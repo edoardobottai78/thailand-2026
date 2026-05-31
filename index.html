@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇹🇭 Thailandia Agosto 2026 — Famiglia Giamundo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ocean: #1A6B8A;
+    --ocean-light: #E8F4F8;
+    --ocean-mid: #2E8FB5;
+    --jungle: #2D6A4F;
+    --jungle-light: #E8F5EE;
+    --sunset: #C05A2C;
+    --sunset-light: #FAF0E8;
+    --sand: #F5EFE0;
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --border: rgba(0,0,0,0.1);
+    --surface: #ffffff;
+    --surface-alt: #f7f7f5;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0ede6;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0D4F6B 0%, #1A6B8A 50%, #2D6A4F 100%);
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-title { font-size: 24px; font-weight: 600; margin-bottom: 4px; position: relative; z-index: 1; }
+  .hero-sub { font-size: 14px; opacity: 0.8; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .hero-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .hero-stat-n { font-size: 26px; font-weight: 600; line-height: 1; }
+  .hero-stat-l { font-size: 11px; opacity: 0.7; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* TABS */
+  .tabs-wrap {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 6px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .tab {
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .tab:hover { background: var(--surface-alt); color: var(--text); }
+  .tab.active { background: var(--ocean); color: white; font-weight: 500; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 18px; font-weight: 600; color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 14px; color: var(--text-muted);
+    margin-bottom: 1rem; line-height: 1.6;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  /* ALERT */
+  .alert {
+    background: var(--ocean-light);
+    border: 0.5px solid var(--ocean);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ocean);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .alert-warn { background: var(--sunset-light); border-color: var(--sunset); color: var(--sunset); }
+  .alert-success { background: var(--jungle-light); border-color: var(--jungle); color: var(--jungle); }
+
+  /* BADGES */
+  .badge {
+    font-size: 11px; padding: 3px 9px;
+    border-radius: 10px; font-weight: 500;
+    white-space: nowrap; display: inline-block;
+  }
+  .badge-relax    { background: var(--jungle-light); color: var(--jungle); }
+  .badge-escursione { background: var(--ocean-light); color: var(--ocean); }
+  .badge-misto    { background: var(--sunset-light); color: var(--sunset); }
+  .badge-transfer { background: var(--surface-alt); color: var(--text-muted); }
+  .badge-basso    { background: #E8F5EE; color: #2D6A4F; }
+  .badge-medio    { background: #FFF3E0; color: #E65100; }
+  .badge-alto     { background: #FFEBEE; color: #C62828; }
+
+  /* DAY CARD */
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 0.85rem; flex-wrap: wrap; }
+  .day-num {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .day-num.kamala   { background: var(--ocean-light); color: var(--ocean); }
+  .day-num.coconut  { background: var(--jungle-light); color: var(--jungle); }
+  .day-num.khaolak  { background: var(--sunset-light); color: var(--sunset); }
+  .day-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .day-meta  { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  /* TIMELINE */
+  .timeline { border-left: 2px solid var(--border); margin-left: 10px; padding-left: 18px; }
+  .tl-item { position: relative; margin-bottom: 0.65rem; }
+  .tl-item::before {
+    content: ''; position: absolute;
+    left: -22px; top: 6px;
+    width: 6px; height: 6px;
+    border-radius: 50%; background: var(--ocean-mid);
+  }
+  .tl-time  { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tl-label { font-size: 13px; color: var(--text); font-weight: 500; }
+  .tl-desc  { font-size: 12px; color: var(--text-muted); margin-top: 1px; line-height: 1.4; }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 0.85rem; }
+  .mini-card { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 0.75rem; }
+  .mini-card-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .mini-card-val { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; }
+
+  /* LOC HEADER */
+  .loc-header {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface-alt);
+    border-radius: var(--radius-sm);
+    padding: 9px 13px;
+    margin: 1.1rem 0 0.6rem;
+    font-size: 13px; font-weight: 600; color: var(--text);
+  }
+  .loc-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .loc-dot.kamala  { background: var(--ocean); }
+  .loc-dot.coconut { background: var(--jungle); }
+  .loc-dot.khaolak { background: var(--sunset); }
+
+  /* EXP / REST ROWS */
+  .exp-row {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 10px; align-items: start;
+    padding: 11px 0; border-bottom: 0.5px solid var(--border);
+  }
+  .exp-row:last-child { border-bottom: none; }
+  .exp-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .exp-meta { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .exp-right { text-align: right; }
+  .exp-price { font-size: 13px; font-weight: 600; color: var(--ocean); white-space: nowrap; }
+  .exp-kid   { font-size: 11px; color: var(--jungle); margin-top: 3px; }
+  .exp-no-kid { font-size: 11px; color: var(--sunset); margin-top: 3px; }
+
+  /* PLAN TOGGLE */
+  .plan-toggle { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .plan-btn {
+    flex: 1; padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13px; cursor: pointer;
+    text-align: center; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .plan-btn.active { border-color: var(--ocean); color: var(--ocean); font-weight: 600; background: var(--ocean-light); }
+  .plan-section { display: none; }
+  .plan-section.active { display: block; }
+
+  /* BUDGET TABLE */
+  .budget-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .budget-table th {
+    text-align: left; padding: 9px 10px;
+    font-weight: 600; color: var(--text-muted);
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+  }
+  .budget-table td { padding: 9px 10px; border-bottom: 0.5px solid var(--border); color: var(--text); }
+  .budget-table tr:last-child td { border-bottom: none; background: var(--surface-alt); font-weight: 700; }
+  .ess  { color: var(--jungle); }
+  .cons { color: var(--ocean); }
+  .prem { color: var(--sunset); }
+
+  /* INFO BLOCK */
+  .info-block { padding: 11px 0; border-bottom: 0.5px solid var(--border); }
+  .info-block:last-child { border-bottom: none; }
+  .info-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .info-val { font-size: 13px; color: var(--text); line-height: 1.65; }
+
+  /* TIP GRID */
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .tip-card { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 0.85rem; border-left: 3px solid var(--ocean); }
+  .tip-card.warn { border-left-color: var(--sunset); }
+  .tip-card.good { border-left-color: var(--jungle); }
+  .tip-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .tip-body  { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* SPOT CARD */
+  .spot-card { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 8px; }
+  .spot-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+  .spot-desc  { font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+
+  /* TRANSPORT ROW */
+  .transport-row { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+  .transport-row:last-child { border-bottom: none; }
+  .transport-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--surface-alt); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .transport-info-main { font-size: 13px; font-weight: 600; color: var(--text); }
+  .transport-info-sub  { font-size: 12px; color: var(--text-muted); }
+  .transport-price { font-size: 13px; font-weight: 600; color: var(--ocean); text-align: right; white-space: nowrap; }
+
+  /* TAPPA BOX */
+  .tappa-box { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: var(--radius-sm); margin-bottom: 8px; }
+  .tappa-box.k1 { background: var(--ocean-light); }
+  .tappa-box.k2 { background: var(--jungle-light); }
+  .tappa-box.k3 { background: var(--sunset-light); }
+  .tappa-label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .tappa-label.k1 { color: var(--ocean); }
+  .tappa-label.k2 { color: var(--jungle); }
+  .tappa-label.k3 { color: var(--sunset); }
+  .tappa-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .tappa-meta { font-size: 12px; color: var(--text-muted); }
+  .tappa-arrow { text-align: center; font-size: 12px; color: var(--text-muted); padding: 3px 0; }
+
+  /* PRICE TAGS */
+  .price-e   { color: var(--jungle); font-weight: 700; font-size: 13px; }
+  .price-ee  { color: var(--ocean); font-weight: 700; font-size: 13px; }
+  .price-eee { color: var(--sunset); font-weight: 700; font-size: 13px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1rem; }
+    .plan-toggle { flex-direction: column; }
+    .exp-row { grid-template-columns: 1fr; }
+    .exp-right { text-align: left; }
+    .budget-table { font-size: 12px; }
+    .budget-table th, .budget-table td { padding: 7px 6px; }
+    .transport-row { grid-template-columns: 34px 1fr auto; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-title">🇹🇭 Thailandia — Agosto 2026</div>
+  <div class="hero-sub">Kamala Beach · Coconut Island · Khao Lak &nbsp;|&nbsp; 3–18 agosto · 15 notti</div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-n">15</div><div class="hero-stat-l">Notti</div></div>
+    <div><div class="hero-stat-n">3</div><div class="hero-stat-l">Resort 5★</div></div>
+    <div><div class="hero-stat-n">4</div><div class="hero-stat-l">Persone</div></div>
+    <div><div class="hero-stat-n">MP</div><div class="hero-stat-l">Mezza Pensione</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <button class="tab active" onclick="showTab('analisi',this)">1. Analisi</button>
+  <button class="tab" onclick="showTab('itinerario',this)">2. Itinerario</button>
+  <button class="tab" onclick="showTab('escursioni',this)">3. Escursioni</button>
+  <button class="tab" onclick="showTab('bambini',this)">4. Bambini</button>
+  <button class="tab" onclick="showTab('ristoranti',this)">5. Ristoranti</button>
+  <button class="tab" onclick="showTab('logistica',this)">6. Logistica</button>
+  <button class="tab" onclick="showTab('pratica',this)">7. Info Pratiche</button>
+  <button class="tab" onclick="showTab('budget',this)">8. Budget</button>
+  <button class="tab" onclick="showTab('insider',this)">9. Insider</button>
+</div>
+
+<!-- ===================== TAB 1: ANALISI ===================== -->
+<div id="tab-analisi" class="section active">
+  <div class="section-title">Analisi del percorso</div>
+  <div class="alert">✅ Struttura ottimale: il percorso segue una logica ben costruita — Phuket urbano → isola privata → natura incontaminata. Nessuna modifica necessaria. Ottimizziamo solo il tempo sul posto.</div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:15px;margin-bottom:0.85rem;">Mappa delle tappe</div>
+    <div class="tappa-box k1">
+      <div class="loc-dot kamala"></div>
+      <div style="flex:1"><div class="tappa-name">Namaka Resort Kamala</div><div class="tappa-meta">3–8 agosto · 5 notti · Kamala Beach, Phuket</div></div>
+      <div class="tappa-label k1">TAPPA 1</div>
+    </div>
+    <div class="tappa-arrow">↓ Transfer incluso</div>
+    <div class="tappa-box k2">
+      <div class="loc-dot coconut"></div>
+      <div style="flex:1"><div class="tappa-name">Island Escape Burasari</div><div class="tappa-meta">8–13 agosto · 5 notti · Coconut Island (Koh Maphrao)</div></div>
+      <div class="tappa-label k2">TAPPA 2</div>
+    </div>
+    <div class="tappa-arrow">↓ Transfer incluso</div>
+    <div class="tappa-box k3">
+      <div class="loc-dot khaolak"></div>
+      <div style="flex:1"><div class="tappa-name">Le Méridien Khao Lak Resort & Spa</div><div class="tappa-meta">13–18 agosto · 5 notti · Khao Lak</div></div>
+      <div class="tappa-label k3">TAPPA 3</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:0.85rem;">Criticità logistiche da gestire</div>
+    <div class="exp-row" style="grid-template-columns:1fr;">
+      <div><div class="exp-name">⚠️ Agosto = piena stagione delle piogge</div><div class="exp-meta">Phuket e Khao Lak ricevono le piogge più intense ad agosto (lato Andamano). Aspettati pomeriggi piovosi quasi ogni giorno. Le mattine sono spesso serene. Regola d'oro: escursioni in barca SEMPRE la mattina.</div></div>
+    </div>
+    <div class="exp-row" style="grid-template-columns:1fr;">
+      <div><div class="exp-name">⚠️ Island Escape Burasari = isola privata</div><div class="exp-meta">Koh Maphrao è raggiungibile SOLO via longtail boat dal molo Laem Hin Pier. Il resort offre 6 navette/giorno gratuite. Le escursioni esterne richiedono coordinazione con il molo. Non è possibile prendere Grab dall'hotel.</div></div>
+    </div>
+    <div class="exp-row" style="grid-template-columns:1fr;">
+      <div><div class="exp-name">⚠️ eSIM inclusa: soli 3 GB</div><div class="exp-meta">Per 15 giorni con bambini e navigazione Maps, considera una SIM AIS locale all'aeroporto (~€8/settimana dati illimitati). Usa l'eSIM come backup.</div></div>
+    </div>
+    <div class="exp-row" style="grid-template-columns:1fr;">
+      <div><div class="exp-name">✅ Trasferimenti tutti inclusi e ben strutturati</div><div class="exp-meta">Arrivo/partenza aeroporto + tutti gli interhotel. Nessuna gestione logistica pesante. Vantaggio enorme con bambini piccoli.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:0.85rem;">Benefit inclusi da non dimenticare</div>
+    <div class="grid2">
+      <div class="mini-card"><div class="mini-card-label">Namaka (5 notti)</div><div class="mini-card-val">Mocktail omaggio x2 persone</div></div>
+      <div class="mini-card"><div class="mini-card-label">Burasari (5 notti)</div><div class="mini-card-val">Snack+drink 16–18h · Kayak · Yoga · Muay Thai gratuiti · navetta longtail 6x/giorno</div></div>
+      <div class="mini-card"><div class="mini-card-label">Le Méridien (5 notti)</div><div class="mini-card-val">Upgrade camera · Massaggio Thai 60min x2 adulti · Spa -20%</div></div>
+      <div class="mini-card"><div class="mini-card-label">Inclusi nel pacchetto</div><div class="mini-card-val">eSIM 3GB · Tutti i transfer aeroporto e interhotel</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 2: ITINERARIO ===================== -->
+<div id="tab-itinerario" class="section">
+  <div class="plan-toggle">
+    <button class="plan-btn active" onclick="showPlan('light',this)">🌴 Piano Light (1 escursione/settimana)</button>
+    <button class="plan-btn" onclick="showPlan('full',this)">⚡ Piano Full (proposta consigliata)</button>
+  </div>
+
+  <!-- PIANO LIGHT -->
+  <div id="plan-light" class="plan-section active">
+    <div class="alert">Massimo relax. 1 escursione per settimana + giornate interamente dedicate al resort. Ideale se i bambini hanno ritmi lenti o si vuole zero stress.</div>
+
+    <div class="loc-header"><div class="loc-dot kamala"></div>Namaka Resort Kamala · 3–8 agosto (5 notti)</div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num kamala">3/8</div>
+        <div><div class="day-title">Arrivo a Phuket</div><div class="day-meta">Lunedì · Transfer aeroporto → Kamala</div></div>
+        <span class="badge badge-transfer">Transfer</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Arrivo</div><div class="tl-label">Transfer incluso aeroporto HKT → Namaka</div><div class="tl-desc">~45 min · rappresentante con cartello al Gate 2 (voli internazionali)</div></div>
+        <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-label">Check-in · prima esplorazione resort e spiaggia</div></div>
+        <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-label">Sunset in spiaggia · mocktail di benvenuto incluso</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena in hotel (mezza pensione)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num kamala">4/8</div>
+        <div><div class="day-title">Relax Kamala Beach</div><div class="day-meta">Martedì · Resort day</div></div>
+        <span class="badge badge-relax">Relax</span>
+        <span class="badge badge-basso">Bassa intensità</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00</div><div class="tl-label">Colazione buffet</div></div>
+        <div class="tl-item"><div class="tl-time">9:00–12:00</div><div class="tl-label">Spiaggia di Kamala Beach</div><div class="tl-desc">2 min a piedi · sabbia dorata, acque calme per i bambini</div></div>
+        <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-label">Pranzo libero · consigliato Rockfish Restaurant</div><div class="tl-desc">Vista mare · pesce fresco · 10 min a piedi</div></div>
+        <div class="tl-item"><div class="tl-time">14:00–18:00</div><div class="tl-label">Piscina resort</div><div class="tl-desc">Ore calde: evitare spiaggia, restare in piscina</div></div>
+        <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-label">Passeggiata Kamala Beach Village</div><div class="tl-desc">Mercatini · coconut ice cream · atmosfera rilassata</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena inclusa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num kamala">5/8</div>
+        <div><div class="day-title">🐠 Similan Islands — Escursione Settimana 1</div><div class="day-meta">Mercoledì · L'escursione imperdibile da Phuket</div></div>
+        <span class="badge badge-escursione">Escursione</span>
+        <span class="badge badge-alto">Alta intensità</span>
+      </div>
+      <div class="alert" style="margin-bottom:0.75rem;font-size:12px;">⚠️ Agosto: verificare condizioni mare la sera prima. Il tour operatore conferma via WhatsApp.</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">6:00</div><div class="tl-label">Pickup dall'hotel · transfer verso molo Tab Lamu</div><div class="tl-desc">~90 min di transfer</div></div>
+        <div class="tl-item"><div class="tl-time">8:30</div><div class="tl-label">Partenza speedboat per Similan Islands</div><div class="tl-desc">60 min di traversata · Parco Nazionale marino Andamano</div></div>
+        <div class="tl-item"><div class="tl-time">9:30–15:00</div><div class="tl-label">Snorkeling · pranzo su barca · spiagge bianche</div><div class="tl-desc">Isola 4, 8, 9 · tartarughe marine, coralli, pesci tropicali</div></div>
+        <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-label">Rientro in hotel</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena in hotel · meritata!</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num kamala">6/8</div>
+        <div><div class="day-title">Relax + Phuket Old Town (pomeriggio)</div><div class="day-meta">Giovedì · Giornata mista</div></div>
+        <span class="badge badge-misto">Misto</span>
+        <span class="badge badge-medio">Media intensità</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–13:00</div><div class="tl-label">Piscina e spiaggia resort · recupero</div></div>
+        <div class="tl-item"><div class="tl-time">15:00–18:30</div><div class="tl-label">Phuket Old Town in Grab (~€5)</div><div class="tl-desc">Street art Sino-portoghese · Shrine of Serene Light · gelato Thai al Thai Lert Ros</div></div>
+        <div class="tl-item"><div class="tl-time">19:00</div><div class="tl-label">Rientro in Grab · cena inclusa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num kamala">7/8</div>
+        <div><div class="day-title">Relax totale + preparazione partenza</div><div class="day-meta">Venerdì · Resort day</div></div>
+        <span class="badge badge-relax">Relax</span>
+        <span class="badge badge-basso">Bassa intensità</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Tutto il giorno</div><div class="tl-label">Resort · piscina · spiaggia · spa (opzionale)</div></div>
+        <div class="tl-item"><div class="tl-time">Sera</div><div class="tl-label">Cena leggera · bagagli pronti per domani</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num kamala">8/8</div>
+        <div><div class="day-title">Transfer → Coconut Island</div><div class="day-meta">Sabato · Check-out 12:00</div></div>
+        <span class="badge badge-transfer">Transfer</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–12:00</div><div class="tl-label">Ultima mattinata a Kamala</div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-label">Check-out · transfer incluso verso Laem Hin Pier (~40 min)</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Longtail boat verso Coconut Island</div><div class="tl-desc">15 min di traversata · panoramico e divertente per i bambini</div></div>
+        <div class="tl-item"><div class="tl-time">14:00+</div><div class="tl-label">Check-in Island Escape Burasari · esplorazione isola</div></div>
+      </div>
+    </div>
+
+    <div class="loc-header"><div class="loc-dot coconut"></div>Island Escape Burasari · 8–13 agosto (5 notti)</div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num coconut">9/8</div>
+        <div><div class="day-title">Discovery day: Coconut Island</div><div class="day-meta">Domenica · Resort + attività incluse</div></div>
+        <span class="badge badge-relax">Relax</span>
+        <span class="badge badge-basso">Bassa intensità</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00</div><div class="tl-label">Colazione inclusa</div></div>
+        <div class="tl-item"><div class="tl-time">9:00–11:30</div><div class="tl-label">Kayak gratuito intorno all'isola</div><div class="tl-desc">Incluso nel pacchetto · ottimo per bambino da 8 anni</div></div>
+        <div class="tl-item"><div class="tl-time">11:30–13:00</div><div class="tl-label">Spiaggia privata · snorkeling leggero</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Pranzo incluso (MP: colazione + pranzo o cena)</div></div>
+        <div class="tl-item"><div class="tl-time">16:00–18:00</div><div class="tl-label">Happy hour incluso: snack e soft drink</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena in hotel</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num coconut">10/8</div>
+        <div><div class="day-title">Yoga + villaggio locale</div><div class="day-meta">Lunedì · Resort + attività incluse</div></div>
+        <span class="badge badge-relax">Relax</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">7:00</div><div class="tl-label">Yoga mattutino (gratuito incluso)</div></div>
+        <div class="tl-item"><div class="tl-time">10:00–12:00</div><div class="tl-label">Passeggiata nel villaggio di Koh Maphrao (incluso)</div><div class="tl-desc">Vita dei pescatori · bambini locali · autentico</div></div>
+        <div class="tl-item"><div class="tl-time">14:00–16:30</div><div class="tl-label">Muay Thai kids gratuito (15:00) + piscina</div></div>
+        <div class="tl-item"><div class="tl-time">16:00–18:00</div><div class="tl-label">Happy hour incluso</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num coconut">11/8</div>
+        <div><div class="day-title">🚣 Phang Nga Bay — Escursione Settimana 2</div><div class="day-meta">Martedì · Kayak nelle grotte calcaree iconiche</div></div>
+        <span class="badge badge-escursione">Escursione</span>
+        <span class="badge badge-medio">Media intensità</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">7:00</div><div class="tl-label">Longtail verso Laem Hin Pier (incluso nel resort)</div></div>
+        <div class="tl-item"><div class="tl-time">8:00</div><div class="tl-label">Pickup e transfer verso molo di Phang Nga (~45 min)</div></div>
+        <div class="tl-item"><div class="tl-time">9:30–15:30</div><div class="tl-label">Kayak grotte calcaree · James Bond Island · pranzo su longtail</div><div class="tl-desc">Paesaggi lunari unici · bambino da 5 anni ok con giubbotto</div></div>
+        <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-label">Rientro longtail all'isola</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena inclusa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num coconut">12/8</div>
+        <div><div class="day-title">Relax + Phuket Town (sera)</div><div class="day-meta">Mercoledì · Giornata mista</div></div>
+        <span class="badge badge-misto">Misto</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–13:00</div><div class="tl-label">Resort · piscina · spiaggia</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Pranzo incluso</div></div>
+        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-label">Longtail verso Laem Hin · Grab per Phuket Town</div><div class="tl-desc">Shopping souvenir · Lard Yai Walking Street (giovedì sera è la migliore)</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena a Phuket Town · rientro longtail ore 21:00</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num coconut">13/8</div>
+        <div><div class="day-title">Transfer → Khao Lak</div><div class="day-meta">Giovedì · Check-out 12:00</div></div>
+        <span class="badge badge-transfer">Transfer</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–11:30</div><div class="tl-label">Ultima mattina sull'isola · ultimo kayak</div></div>
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-label">Check-out · longtail al molo</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Transfer incluso verso Khao Lak</div><div class="tl-desc">~90 min · paesaggio costiero bellissimo</div></div>
+        <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-label">Check-in Le Méridien · upgrade gratuito garantito</div><div class="tl-desc">⚡ Prenotare subito il massaggio Thai incluso (esaurimento rapido)</div></div>
+      </div>
+    </div>
+
+    <div class="loc-header"><div class="loc-dot khaolak"></div>Le Méridien Khao Lak · 13–18 agosto (5 notti)</div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num khaolak">14/8</div>
+        <div><div class="day-title">Discovery Khao Lak + massaggio incluso</div><div class="day-meta">Venerdì · Resort day</div></div>
+        <span class="badge badge-relax">Relax</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00</div><div class="tl-label">Colazione · esplorazione resort (269 camere, molto vasto)</div></div>
+        <div class="tl-item"><div class="tl-time">9:30–11:30</div><div class="tl-label">Spiaggia di Bang Niang</div><div class="tl-desc">10 min a piedi · meno affollata di Phuket · sabbia fine dorata</div></div>
+        <div class="tl-item"><div class="tl-time">14:00–16:00</div><div class="tl-label">Massaggio Thai incluso (60 min x2 adulti)</div><div class="tl-desc">Benefit garantito per 5 notti · valore ~€40/persona</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena inclusa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num khaolak">15/8</div>
+        <div><div class="day-title">Relax + Khao Lak Village (sera)</div><div class="day-meta">Sabato · Giornata mista</div></div>
+        <span class="badge badge-misto">Misto</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–12:00</div><div class="tl-label">Spiaggia + piscina</div></div>
+        <div class="tl-item"><div class="tl-time">17:00–19:30</div><div class="tl-label">Khao Lak Village in tuk-tuk o a piedi</div><div class="tl-desc">Mercato serale · coconut pancakes · artigianato locale</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena fuori · Bang Niang Market (martedì/venerdì) o Phetarom</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num khaolak">16/8</div>
+        <div><div class="day-title">🐟 Surin Islands — Escursione Settimana 3</div><div class="day-meta">Domenica · Snorkeling con mante e tartarughe</div></div>
+        <span class="badge badge-escursione">Escursione</span>
+        <span class="badge badge-alto">Alta intensità</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">6:30</div><div class="tl-label">Pickup hotel · molo Tab Lamu (30 min)</div></div>
+        <div class="tl-item"><div class="tl-time">8:00–16:00</div><div class="tl-label">Surin Islands + Richelieu Rock</div><div class="tl-desc">Snorkeling con mante giganti e tartarughe · pranzo incluso nel tour · meno affollate delle Similan</div></div>
+        <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-label">Rientro hotel</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena inclusa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num khaolak">17/8</div>
+        <div><div class="day-title">Relax finale + Spa</div><div class="day-meta">Lunedì · Penultimo giorno</div></div>
+        <span class="badge badge-relax">Relax</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Tutto il giorno</div><div class="tl-label">Piscina · spiaggia · Spa con sconto 20% incluso</div></div>
+        <div class="tl-item"><div class="tl-time">Sera</div><div class="tl-label">Ultima cena fuori al tramonto · preparare bagagli</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header">
+        <div class="day-num khaolak">18/8</div>
+        <div><div class="day-title">Partenza</div><div class="day-meta">Martedì · Check-out 12:00</div></div>
+        <span class="badge badge-transfer">Transfer</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–12:00</div><div class="tl-label">Ultima colazione · check-out</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Transfer incluso Khao Lak → Aeroporto Phuket HKT</div><div class="tl-desc">~90 min · anticipare 3h per voli internazionali</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIANO FULL -->
+  <div id="plan-full" class="plan-section">
+    <div class="alert">Piano bilanciato: 2–3 attività a settimana, alternando resort day e mezze giornate. Il mio consiglio: godersi il resort E scoprire davvero la destinazione.</div>
+
+    <div class="loc-header"><div class="loc-dot kamala"></div>Kamala Beach · 3–8 agosto</div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num kamala">3/8</div><div><div class="day-title">Arrivo + prima spiaggia</div><div class="day-meta">Lunedì</div></div><span class="badge badge-transfer">Transfer</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Arrivo</div><div class="tl-label">Transfer → check-in Namaka (14:00)</div></div>
+        <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-label">Prima passeggiata su Kamala Beach · gelato di cocco</div></div>
+        <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-label">Sunset al beach bar · mocktail incluso</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena in hotel</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num kamala">4/8</div><div><div class="day-title">Phuket Old Town + mercato serale</div><div class="day-meta">Martedì · Misto</div></div><span class="badge badge-misto">Misto</span><span class="badge badge-medio">Media intensità</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00–12:00</div><div class="tl-label">Piscina + spiaggia resort</div></div>
+        <div class="tl-item"><div class="tl-time">15:00–19:00</div><div class="tl-label">Phuket Old Town in Grab (~€5)</div><div class="tl-desc">Street art · Shrine of Serene Light · Lard Yai Walking Street (giovedì è la migliore)</div></div>
+        <div class="tl-item"><div class="tl-time">19:30</div><div class="tl-label">Cena a Phuket Town · rientro in Grab</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num kamala">5/8</div><div><div class="day-title">🐠 Similan Islands full day</div><div class="day-meta">Mercoledì · Escursione prioritaria</div></div><span class="badge badge-escursione">Escursione</span><span class="badge badge-alto">Alta intensità</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">6:00–18:00</div><div class="tl-label">Similan Islands full day tour</div><div class="tl-desc">Pickup 6:00 · speedboat · snorkeling · pranzo incluso nel tour · rientro 18:00</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena in hotel · riposo</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num kamala">6/8</div><div><div class="day-title">Relax + cooking class tailandese</div><div class="day-meta">Giovedì · Misto</div></div><span class="badge badge-misto">Misto</span><span class="badge badge-medio">Media intensità</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–13:00</div><div class="tl-label">Relax resort · recupero dalla giornata Similan</div></div>
+        <div class="tl-item"><div class="tl-time">14:30–17:30</div><div class="tl-label">Cooking class tailandese a Kamala</div><div class="tl-desc">~2,5 km dall'hotel · bambini adorano · ~€25/persona · Pad Thai + Tom Yum + Mango sticky rice</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena inclusa in hotel</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num kamala">7/8</div><div><div class="day-title">🐘 Elephant Sanctuary (mezza giornata)</div><div class="day-meta">Venerdì · Misto</div></div><span class="badge badge-misto">Misto</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:30–13:00</div><div class="tl-label">Phuket Elephant Sanctuary (etico)</div><div class="tl-desc">~40 min dall'hotel · solo osservazione e alimentazione · no riding · bambini da 5 anni · ~€45/persona</div></div>
+        <div class="tl-item"><div class="tl-time">14:00–17:00</div><div class="tl-label">Piscina e relax finale a Kamala</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Ultima cena a Kamala · bagagli pronti</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num kamala">8/8</div><div><div class="day-title">Transfer → Coconut Island</div><div class="day-meta">Sabato</div></div><span class="badge badge-transfer">Transfer</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-label">Check-out → transfer → longtail → check-in Burasari</div></div>
+      </div>
+    </div>
+
+    <div class="loc-header"><div class="loc-dot coconut"></div>Coconut Island · 8–13 agosto</div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num coconut">9/8</div><div><div class="day-title">Isola privata: kayak + villaggio</div><div class="day-meta">Domenica · Resort day</div></div><span class="badge badge-relax">Relax</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:30–11:30</div><div class="tl-label">Kayak gratuito · giro dell'isola</div></div>
+        <div class="tl-item"><div class="tl-time">11:30–12:30</div><div class="tl-label">Passeggiata nel villaggio locale inclusa</div></div>
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Pranzo incluso</div></div>
+        <div class="tl-item"><div class="tl-time">14:00–18:00</div><div class="tl-label">Spiaggia privata + snorkeling + happy hour 16–18h</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num coconut">10/8</div><div><div class="day-title">🚣 Phang Nga Bay kayak</div><div class="day-meta">Lunedì · Escursione</div></div><span class="badge badge-escursione">Escursione</span><span class="badge badge-medio">Media intensità</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">7:00–18:00</div><div class="tl-label">Phang Nga Bay full day</div><div class="tl-desc">Longtail ore 7 → pickup → kayak grotte calcaree → James Bond Island → pranzo · bambini ok · ~€60/adulto</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num coconut">11/8</div><div><div class="day-title">Relax totale + yoga mattutino</div><div class="day-meta">Martedì · Resort day</div></div><span class="badge badge-relax">Relax</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">7:00</div><div class="tl-label">Yoga incluso</div></div>
+        <div class="tl-item"><div class="tl-time">Tutto il giorno</div><div class="tl-label">Resort · piscina · lettura · Muay Thai kids ore 15:00</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num coconut">12/8</div><div><div class="day-title">Phuket Town + cena autentica</div><div class="day-meta">Mercoledì · Misto</div></div><span class="badge badge-misto">Misto</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00–13:00</div><div class="tl-label">Resort</div></div>
+        <div class="tl-item"><div class="tl-time">14:30–21:00</div><div class="tl-label">Phuket Old Town · Shopping · Cena Sino-Thai autentica</div><div class="tl-desc">Longtail 14:30 → Grab → Old Town → cena Kopitiam o Silk → Grab → longtail 21:00 (verifica orario)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num coconut">13/8</div><div><div class="day-title">Transfer → Khao Lak</div><div class="day-meta">Giovedì</div></div><span class="badge badge-transfer">Transfer</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-label">Check-out → longtail → transfer incluso → Le Méridien (15:00)</div><div class="tl-desc">⚡ Prenotare subito massaggio Thai incluso all'arrivo</div></div>
+      </div>
+    </div>
+
+    <div class="loc-header"><div class="loc-dot khaolak"></div>Khao Lak · 13–18 agosto</div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num khaolak">14/8</div><div><div class="day-title">Arrivo + massaggio incluso + spiaggia</div><div class="day-meta">Venerdì</div></div><span class="badge badge-relax">Relax</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Pomeriggio</div><div class="tl-label">Check-in · massaggio Thai incluso · spiaggia Bang Niang al tramonto</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-label">Cena inclusa</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num khaolak">15/8</div><div><div class="day-title">🐟 Surin Islands + Richelieu Rock</div><div class="day-meta">Sabato · Escursione</div></div><span class="badge badge-escursione">Escursione</span><span class="badge badge-alto">Alta intensità</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">6:30–18:00</div><div class="tl-label">Surin Islands day tour</div><div class="tl-desc">30 min al molo Tab Lamu · snorkeling con mante e tartarughe · pranzo incluso · più selvagge delle Similan</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num khaolak">16/8</div><div><div class="day-title">🌿 Khao Sok National Park</div><div class="day-meta">Domenica · Escursione natura</div></div><span class="badge badge-escursione">Escursione</span><span class="badge badge-medio">Media intensità</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00–17:00</div><div class="tl-label">Khao Sok · Lago Cheow Lan in barca</div><div class="tl-desc">~60 min dall'hotel · foresta pluviale primordiale · lago smeraldo con scogliere verticali · bambini da 5 anni ok · ~€55/persona</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num khaolak">17/8</div><div><div class="day-title">Relax finale + Spa</div><div class="day-meta">Lunedì</div></div><span class="badge badge-relax">Relax</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Tutto il giorno</div><div class="tl-label">Piscina · Spa con -20% · cena di pesce sulla spiaggia</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="day-header"><div class="day-num khaolak">18/8</div><div><div class="day-title">Partenza</div><div class="day-meta">Martedì · Check-out 12:00</div></div><span class="badge badge-transfer">Transfer</span></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-label">Transfer incluso → Aeroporto Phuket HKT (~90 min)</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 3: ESCURSIONI ===================== -->
+<div id="tab-escursioni" class="section">
+  <div class="section-title">Escursioni consigliate per località</div>
+
+  <div class="loc-header"><div class="loc-dot kamala"></div>Kamala Beach / Phuket · 3–8 agosto</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">🐠 Similan Islands full day</div><div class="exp-meta">Il parco marino più bello della Thailandia · speedboat · snorkeling · pranzo incluso · pickup ore 6:00 · distanza 140 km (90 min transfer + 60 min barca) · verificare condizioni agosto</div></div><div class="exp-right"><div class="exp-price">€65–80/adulto<br>€45/bambino</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🐘 Phuket Elephant Sanctuary (etico)</div><div class="exp-meta">Santuario no-riding · alimentazione e bagno elefanti · 2–3h · 40 min dall'hotel · molto emozionante per i bambini</div></div><div class="exp-right"><div class="exp-price">€40–50/persona</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🏛️ Phuket Old Town walking</div><div class="exp-meta">Architettura Sino-portoghese · street art · Shrine of Serene Light · Lard Yai Market giovedì · 30 min in Grab</div></div><div class="exp-right"><div class="exp-price">€5 Grab<br>Entrata gratuita</div><div class="exp-kid">✅ Tutte le età</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🍜 Cooking class tailandese</div><div class="exp-meta">Mercato + cucina · Pad Thai, Tom Yum, Mango sticky rice · 3h · bambini protagonisti</div></div><div class="exp-right"><div class="exp-price">€25–35/persona</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🌅 Big Buddha al tramonto</div><div class="exp-meta">Statua 45m · vista 360° Phuket · 30 min in Grab · abbinabile a Old Town nello stesso pomeriggio</div></div><div class="exp-right"><div class="exp-price">€5 Grab<br>Entrata gratuita</div><div class="exp-kid">✅ Tutte le età</div></div></div>
+  </div>
+
+  <div class="loc-header"><div class="loc-dot coconut"></div>Coconut Island · 8–13 agosto</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">🚣 Phang Nga Bay kayak</div><div class="exp-meta">Grotte calcaree · James Bond Island · villaggi floating · paesaggi iconici · 45 min dal molo Laem Hin</div></div><div class="exp-right"><div class="exp-price">€55–70/adulto<br>€35/bambino</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🛶 Kayak sull'isola (INCLUSO)</div><div class="exp-meta">Giro di Koh Maphrao · mangrovie · spiagge nascoste · 2–3h · incluso nel resort</div></div><div class="exp-right"><div class="exp-price">€0 (incluso)</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🏘️ Villaggio pescatori Koh Maphrao (INCLUSO)</div><div class="exp-meta">Vita locale autentica · bambini locali · galline e barche · 1h a piedi · incluso nel resort</div></div><div class="exp-right"><div class="exp-price">€0 (incluso)</div><div class="exp-kid">✅ Tutte le età</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🕍 Phuket Town + Lard Yai giovedì</div><div class="exp-meta">Mercato del giovedì sera · longtail + Grab · street food · artigianato · 1h dal resort</div></div><div class="exp-right"><div class="exp-price">€5–10 trasporti</div><div class="exp-kid">✅ Tutte le età</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🤿 Snorkeling spiaggia privata (INCLUSO)</div><div class="exp-meta">Coralli e pesci tropicali · fondali bassi · ideale per bambini 5 anni · incluso nel resort</div></div><div class="exp-right"><div class="exp-price">€0 (incluso)</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+  </div>
+
+  <div class="loc-header"><div class="loc-dot khaolak"></div>Khao Lak · 13–18 agosto</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">🐟 Surin Islands + Richelieu Rock</div><div class="exp-meta">Snorkeling superiore · mante giganti, tartarughe · meno turisti delle Similan · molo Tab Lamu 30 min</div></div><div class="exp-right"><div class="exp-price">€60–75/adulto<br>€40/bambino</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🌿 Khao Sok National Park + Cheow Lan</div><div class="exp-meta">Foresta pluviale + lago smeraldo in barca · paesaggio unico · fauna selvatica · 60 min dall'hotel</div></div><div class="exp-right"><div class="exp-price">€50–65/adulto<br>€35/bambino</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🌊 Tsunami Memorial + Museo DDPM</div><div class="exp-meta">Museo gratuito tsunami 2004 · educativo e rispettoso · 15 min dall'hotel · 1h · barca storica conservata</div></div><div class="exp-right"><div class="exp-price">Gratuito</div><div class="exp-kid">⚠️ Da 8 anni (emotivo)</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🐢 Turtle Conservation Center</div><div class="exp-meta">Centro tartarughe marine · educativo per bambini · rilascio stagionale · 20 min dall'hotel</div></div><div class="exp-right"><div class="exp-price">€5–10</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">🏖️ Spiagge selvagge di Khao Lak</div><div class="exp-meta">Bang Niang, Nang Thong, Pakarang · quasi deserte · sabbia finissima · perfette con bambini · a piedi o tuk-tuk</div></div><div class="exp-right"><div class="exp-price">€0–5 tuk-tuk</div><div class="exp-kid">✅ Tutte le età</div></div></div>
+  </div>
+</div>
+
+<!-- ===================== TAB 4: BAMBINI ===================== -->
+<div id="tab-bambini" class="section">
+  <div class="section-title">Top 10 esperienze family-friendly</div>
+  <div class="section-sub">Selezionate per bambini di 5 e 8 anni. Priorità sicurezza, divertimento e impatto educativo duraturo.</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">1. 🐘 Elephant Sanctuary (etico)</div><div class="exp-meta">Alimentare e osservare gli elefanti · nessun riding · lezione di rispetto degli animali · 2–3h · Phuket · ricordo per sempre</div></div><div class="exp-right"><div class="exp-price">€40–50/p</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">2. 🛶 Kayak Coconut Island (incluso)</div><div class="exp-meta">Avventura sicura nell'isola privata · mangrovie e spiagge nascoste · il bambino da 8 anni può pagaiare da solo</div></div><div class="exp-right"><div class="exp-price">€0</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">3. 🐠 Snorkeling Similan / Surin</div><div class="exp-meta">Prima esperienza vera di snorkeling · tartarughe marine · coralli coloratissimi · giubbotto incluso · indimenticabile</div></div><div class="exp-right"><div class="exp-price">€40–45/bambino</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">4. 🍜 Cooking class tailandese</div><div class="exp-meta">Bambini cucinano il Pad Thai con gli adulti · mercato dei sapori · storia da raccontare a scuola a settembre</div></div><div class="exp-right"><div class="exp-price">€20–25/bambino</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">5. 🥊 Muay Thai kids (incluso Burasari)</div><div class="exp-meta">Lezione base gratuita · coordinazione e divertimento · 1h · bambini adorano · incluso nel resort</div></div><div class="exp-right"><div class="exp-price">€0</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">6. 🚣 Phang Nga Bay in barca</div><div class="exp-meta">Grotte da esplorare in kayak · paesaggi lunari · pranzo su longtail · senso di avventura autentico</div></div><div class="exp-right"><div class="exp-price">€35/bambino</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">7. 🐢 Turtle Conservation Center</div><div class="exp-meta">Vedere le tartarughe marine · educativo e toccante · bambini capiscono la conservazione marina · 1h</div></div><div class="exp-right"><div class="exp-price">€5</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">8. 🌿 Khao Sok National Park</div><div class="exp-meta">Lago smeraldo da fiaba · scimmie, uccelli, lontre · barca tradizionale · natura incontaminata</div></div><div class="exp-right"><div class="exp-price">€35/bambino</div><div class="exp-kid">✅ Da 5 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">9. 🏘️ Villaggio Koh Maphrao (incluso)</div><div class="exp-meta">Vita dei pescatori · bambini locali · galline e barche · autentico e gratuito · incluso Burasari</div></div><div class="exp-right"><div class="exp-price">€0</div><div class="exp-kid">✅ Da 3 anni</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">10. 🏰 Sandcastle competition (incluso Burasari)</div><div class="exp-meta">Attività programmata in spiaggia privata · socializzazione · pomeriggio creativo</div></div><div class="exp-right"><div class="exp-price">€0</div><div class="exp-kid">✅ Da 4 anni</div></div></div>
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;color:var(--sunset);margin-bottom:8px;">⚠️ Cosa evitare con bambino di 5 anni</div>
+    <div style="font-size:13px;color:var(--text-muted);line-height:1.8;">
+      • Escursioni con più di 3h di trasferimento totale<br>
+      • Snorkeling in mare aperto con onde superiori a 1m<br>
+      • Riding sugli elefanti (non etico e pericoloso)<br>
+      • Show notturni dopo le 21:00<br>
+      • Hiking in foresta senza guida ad agosto (calore + piogge improvvise)
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 5: RISTORANTI ===================== -->
+<div id="tab-ristoranti" class="section">
+  <div class="section-title">Ristoranti per località</div>
+  <div class="section-sub">Esclusi i ristoranti degli hotel. Selezionati per qualità, autenticità e comodità con bambini. Legenda: € = budget · €€ = medio · €€€ = premium</div>
+
+  <div class="loc-header"><div class="loc-dot kamala"></div>Kamala Beach / Phuket · top 5</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">Rockfish Restaurant</div><div class="exp-meta">Vista mare · pesce fresco · atmosfera rilassata · 10 min a piedi · colazione e pranzo eccellenti · prenotazione consigliata per cena</div></div><div class="exp-right"><span class="price-ee">€€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Kamala Beach Restaurant</div><div class="exp-meta">Direttamente sulla spiaggia · cucina Thai autentica · Tom Yum e Pad Thai perfetti · atmosfera locale · 5 min a piedi</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Silk (Phuket Old Town)</div><div class="exp-meta">Cucina Thai moderna · design elegante · Sino-Thai fusion · 35 min in Grab · prenotazione necessaria</div></div><div class="exp-right"><span class="price-eee">€€€</span><div class="exp-kid">⚠️ Meglio senza bambini piccoli</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Thai Lert Ros (Phuket Town)</div><div class="exp-meta">Storico locale Thai anni '70 · piatti tradizionali autentici · curry e riso perfetti · €5–8 a testa · insegna solo in Thai · 35 min in Grab</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Patong Beer Garden (street food)</div><div class="exp-meta">15 min in Grab · mercato serale · 50+ bancarelle · Pad Thai €2 · Mango sticky rice · bambini adorano l'atmosfera</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids adorano</div></div></div>
+  </div>
+
+  <div class="loc-header"><div class="loc-dot coconut"></div>Coconut Island / Phuket Town · top 5</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">Phen's Restaurant (Phuket Town)</div><div class="exp-meta">Dim Sum e Mee Hokkien autentico · storico locale Sino-Thai · fila all'apertura · solo pranzo e mattina presto · 45 min dal resort</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Kopitiam by Wilai (Phuket Town)</div><div class="exp-meta">Cucina Peranakan storica · ambiente autentico anni '30 · solo pranzo · arrivare presto · 45 min dal resort</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Laem Hin Seafood</div><div class="exp-meta">Al molo prima/dopo il longtail · pesce freschissimo · qualità alta a prezzo locale · ideale per pranzo veloce prima di rientrare all'isola</div></div><div class="exp-right"><span class="price-ee">€€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Roti Talay (Phuket Town)</div><div class="exp-meta">Roti appena fatto · curry madras · colazione Thai autentica · €2–4 · molto amato dai locali</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids adorano il roti</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Lard Yai Walking Street (giovedì sera)</div><div class="exp-meta">Mercato notturno · 200+ bancarelle · street food Thai · dessert · artigianato · atmosfera festosa · 45 min dal resort</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids adorano</div></div></div>
+  </div>
+
+  <div class="loc-header"><div class="loc-dot khaolak"></div>Khao Lak · top 5</div>
+  <div class="card">
+    <div class="exp-row"><div><div class="exp-name">Phetarom Restaurant</div><div class="exp-meta">Il migliore Thai locale di Khao Lak secondo i residenti · cucina casalinga · curry verdi e Tom Kha perfetti · 10 min a piedi</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Bang Niang Market (martedì e venerdì sera)</div><div class="exp-meta">Mercato notturno locale · street food fresco · coconut pancakes · Mango Sticky Rice · 5 min in tuk-tuk · autentico</div></div><div class="exp-right"><span class="price-e">€</span><div class="exp-kid">✅ Kids adorano</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Baan Khao Lak</div><div class="exp-meta">Thai fusion con vista giardino tropicale · atmosfera elegante ma rilassata · 15 min a piedi · prenotazione consigliata</div></div><div class="exp-right"><span class="price-ee">€€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">Khao Lak Seafood</div><div class="exp-meta">Gamberi e aragosta al prezzo dei pescatori · tavoli sulla spiaggia · pesce scelto dal banco · tramonto incluso · 20 min a piedi</div></div><div class="exp-right"><span class="price-ee">€€</span><div class="exp-kid">✅ Kids ok</div></div></div>
+    <div class="exp-row"><div><div class="exp-name">The Cove (Nang Thong Beach)</div><div class="exp-meta">Vista oceano · cocktail e tapas · punto di ritrovo expat · 15 min in tuk-tuk · ideale per aperitivo al tramonto</div></div><div class="exp-right"><span class="price-ee">€€</span><div class="exp-kid">⚠️ Ok, atmosfera adulta</div></div></div>
+  </div>
+</div>
+
+<!-- ===================== TAB 6: LOGISTICA ===================== -->
+<div id="tab-logistica" class="section">
+  <div class="section-title">Logistica e trasporti locali</div>
+  <div class="alert">I trasferimenti tra hotel sono tutti inclusi nel pacchetto. Questa sezione copre gli spostamenti autonomi sul posto.</div>
+
+  <div class="loc-header"><div class="loc-dot kamala"></div>Kamala Beach / Phuket</div>
+  <div class="card">
+    <div class="transport-row"><div class="transport-icon">📱</div><div><div class="transport-info-main">Grab (consigliato)</div><div class="transport-info-sub">Come Uber · prezzo fisso · sicuro · disponibile ovunque a Phuket · scaricare l'app prima di partire</div></div><div class="transport-price">€3–8/tratta</div></div>
+    <div class="transport-row"><div class="transport-icon">🛺</div><div><div class="transport-info-main">Tuk-tuk</div><div class="transport-info-sub">Brevi distanze (1–3 km) · contrattare SEMPRE il prezzo prima · simpatico con bambini</div></div><div class="transport-price">€2–5/tratta</div></div>
+    <div class="transport-row"><div class="transport-icon">🚕</div><div><div class="transport-info-main">Taxi metered</div><div class="transport-info-sub">Più costosi dei Grab · utili di notte · insistere sul tassametro</div></div><div class="transport-price">€5–15/tratta</div></div>
+  </div>
+
+  <div class="loc-header"><div class="loc-dot coconut"></div>Coconut Island</div>
+  <div class="card">
+    <div class="transport-row"><div class="transport-icon">⛵</div><div><div class="transport-info-main">Longtail boat resort (INCLUSO)</div><div class="transport-info-sub">6 navette/giorno · Laem Hin Pier ↔ Koh Maphrao · solo da lì puoi prendere Grab · verificare orari con reception</div></div><div class="transport-price">€0 (incluso)</div></div>
+    <div class="transport-row"><div class="transport-icon">📱</div><div><div class="transport-info-main">Grab (dal molo Laem Hin)</div><div class="transport-info-sub">Disponibile solo dopo longtail · 15 min barca + Grab per Phuket Town</div></div><div class="transport-price">€4–10</div></div>
+    <div class="transport-row"><div class="transport-icon">🛶</div><div><div class="transport-info-main">Kayak (incluso)</div><div class="transport-info-sub">Trasporto e attività sull'isola · gratuito · max 2–3h autonomia</div></div><div class="transport-price">€0 (incluso)</div></div>
+  </div>
+
+  <div class="loc-header"><div class="loc-dot khaolak"></div>Khao Lak</div>
+  <div class="card">
+    <div class="transport-row"><div class="transport-icon">🛺</div><div><div class="transport-info-main">Tuk-tuk (mezzo principale)</div><div class="transport-info-sub">Grab disponibile ma limitato · tuk-tuk è la norma · contrattare sempre il prezzo</div></div><div class="transport-price">€2–6/tratta</div></div>
+    <div class="transport-row"><div class="transport-icon">🚗</div><div><div class="transport-info-main">Transfer privato (escursioni)</div><div class="transport-info-sub">Khao Sok, Surin Islands · organizzabile tramite hotel · prezzo fisso concordato</div></div><div class="transport-price">€15–25 a/r</div></div>
+    <div class="transport-row"><div class="transport-icon">🚶</div><div><div class="transport-info-main">A piedi</div><div class="transport-info-sub">Bang Niang Beach 10 min · Khao Lak Village 15 min · molto più vivibile di Phuket</div></div><div class="transport-price">€0</div></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:0.85rem;">Trasferimenti inclusi — riepilogo</div>
+    <table class="budget-table">
+      <tr><th>Tratta</th><th>Mezzo</th><th>Durata</th><th>Costo</th></tr>
+      <tr><td>Aeroporto HKT → Namaka Kamala</td><td>Transfer privato</td><td>~45 min</td><td class="ess">Incluso</td></tr>
+      <tr><td>Namaka → Laem Hin → Burasari</td><td>Transfer + longtail</td><td>~60 min</td><td class="ess">Incluso</td></tr>
+      <tr><td>Burasari → Le Méridien Khao Lak</td><td>Longtail + transfer</td><td>~105 min</td><td class="ess">Incluso</td></tr>
+      <tr><td>Le Méridien → Aeroporto HKT</td><td>Transfer privato</td><td>~90 min</td><td class="ess">Incluso</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== TAB 7: INFO PRATICHE ===================== -->
+<div id="tab-pratica" class="section">
+  <div class="section-title">Guida pratica</div>
+  <div class="card">
+    <div class="info-block"><div class="info-label">Documenti</div><div class="info-val">Passaporto valido 6+ mesi · almeno 2 pagine libere · portarlo sempre con sé (legge tailandese) · bambini: passaporto individuale obbligatorio dal 2012 — nessun nome sul passaporto dei genitori è valido</div></div>
+    <div class="info-block"><div class="info-label">Visto</div><div class="info-val">Italiani: NESSUN visto per soggiorni ≤30 giorni ✅ — il nostro viaggio è 15 notti, nessun problema. Obbligatorio presentare prova di biglietto di uscita dalla Thailandia entro 30 giorni.</div></div>
+    <div class="info-block"><div class="info-label">⚠️ TDAC — Obbligatorio dal 1° maggio 2025</div><div class="info-val">Compilare "Thailand Digital Arrival Card" per tutti e 4 entro 72h prima del volo → tdac.immigration.go.th · Scaricare la card di conferma · mostrarla all'immigrazione. Possibile blocco senza. Fare per bambini compresi.</div></div>
+    <div class="info-block"><div class="info-label">Valuta e cambio</div><div class="info-val">Baht tailandese (THB) · 1€ ≈ 38–39 THB. Prelevare agli ATM in loco (€3–5/prelievo, fare prelievi grandi). Evitare cambiavalute in aeroporto (tasso peggiore del 10–15%). Carta accettata ai resort, non nei locali locali.</div></div>
+    <div class="info-block"><div class="info-label">eSIM inclusa + consiglio SIM locale</div><div class="info-val">3 GB inclusi via Hubby To Go — installare PRIMA della partenza (email con istruzioni). Per 15 giorni con bambini e Google Maps attivo: acquistare SIM AIS o DTAC all'aeroporto di Phuket (~€8/settimana, dati illimitati).</div></div>
+    <div class="info-block"><div class="info-label">Prese elettriche</div><div class="info-val">Tipo A, B e C · tensione 220V. Le prese italiane tipo C funzionano direttamente. Portare un adattatore multi-presa universale. I resort 5★ hanno spesso USB integrati.</div></div>
+    <div class="info-block"><div class="info-label">Assicurazione viaggio</div><div class="info-val">Non obbligatoria ma fortemente consigliata. Ospedali privati tailandesi sono costosi per stranieri (anche operazioni semplici). Assicurare anche i bambini. Includere: rimpatrio, copertura medica, annullamento volo.</div></div>
+    <div class="info-block"><div class="info-label">Mance</div><div class="info-val">Non obbligatorie ma apprezzate: ristoranti locali 20–50 THB (€0.50–1) · arrotondare taxi/tuk-tuk · massaggi 50–100 THB · portabagagli hotel 20 THB/borsa · resort 5★: 50–100 THB per servizi dedicati</div></div>
+    <div class="info-block"><div class="info-label">Sicurezza</div><div class="info-val">Phuket e Khao Lak sono sicure per famiglie. Attenzione a: truffa tuk-tuk "il tempio è chiuso" → usare solo Grab · jet ski (spesso truffe) → evitare · agosto: mare mosso → rispettare le bandiere colorate in spiaggia (rosso = divieto assoluto)</div></div>
+    <div class="info-block"><div class="info-label">☀️ Agosto: clima</div><div class="info-val">Stagione delle piogge sul lato Andamano (Phuket + Khao Lak) · 28–33°C · piogge solitamente brevi e intense nel pomeriggio · mattine spesso serene. Regola: escursioni in barca SEMPRE la mattina, piscina/shopping al pomeriggio se piove.</div></div>
+    <div class="info-block"><div class="info-label">Farmaci da portare</div><div class="info-val">• Protezione solare SPF 50+ (bambini: SPF 50+ waterproof)<br>• Repellente DEET (dengue presente)<br>• Antistaminico bambini e adulti<br>• Antidiarroico (Imodium)<br>• Paracetamolo e ibuprofene<br>• Disinfettante e cerotti<br>• Termometro digitale<br>• Farmaci specifici bambini (prescrizioni italiane non riconosciute in Thailandia)<br><br>Ospedale più vicino: Bangkok Hospital Phuket (migliore) · a Khao Lak: Phang Nga Hospital ~60 min</div></div>
+  </div>
+</div>
+
+<!-- ===================== TAB 8: BUDGET ===================== -->
+<div id="tab-budget" class="section">
+  <div class="section-title">Budget aggiuntivo stimato</div>
+  <div class="section-sub">Per 4 persone · 15 giorni · esclusi voli, hotel, mezza pensione e trasferimenti (già inclusi nel pacchetto Voyage Privé).</div>
+  <div class="card">
+    <table class="budget-table">
+      <tr><th>Voce</th><th class="ess">Essenziale</th><th class="cons">Consigliato</th><th class="prem">Premium</th></tr>
+      <tr><td>Escursioni (2–4 esterne)</td><td class="ess">€350</td><td class="cons">€600</td><td class="prem">€900</td></tr>
+      <tr><td>Pranzi (esclusi dall'MP)</td><td class="ess">€200</td><td class="cons">€350</td><td class="prem">€500</td></tr>
+      <tr><td>Cene extra (fuori hotel)</td><td class="ess">€150</td><td class="cons">€280</td><td class="prem">€450</td></tr>
+      <tr><td>Trasporti locali (Grab, tuk-tuk)</td><td class="ess">€60</td><td class="cons">€100</td><td class="prem">€150</td></tr>
+      <tr><td>Snack, bevande, gelati</td><td class="ess">€80</td><td class="cons">€150</td><td class="prem">€200</td></tr>
+      <tr><td>Shopping e souvenir</td><td class="ess">€50</td><td class="cons">€150</td><td class="prem">€300</td></tr>
+      <tr><td>SIM locale aggiuntiva</td><td class="ess">€0</td><td class="cons">€15</td><td class="prem">€15</td></tr>
+      <tr><td>Tasse soggiorno (in loco)</td><td class="ess">€50</td><td class="cons">€50</td><td class="prem">€50</td></tr>
+      <tr><td>Mance stimate</td><td class="ess">€30</td><td class="cons">€60</td><td class="prem">€80</td></tr>
+      <tr><td><strong>TOTALE STIMATO</strong></td><td class="ess"><strong>€970</strong></td><td class="cons"><strong>€1.755</strong></td><td class="prem"><strong>€2.645</strong></td></tr>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="mini-card"><div class="mini-card-label">Essenziale</div><div class="mini-card-val">~€970 · 2 escursioni, pasti semplici, pochi extra</div></div>
+    <div class="mini-card"><div class="mini-card-label">Consigliato ✅</div><div class="mini-card-val">~€1.750 · 3–4 escursioni, ristoranti medi, libertà</div></div>
+    <div class="mini-card"><div class="mini-card-label">Premium</div><div class="mini-card-val">~€2.650 · tutto ciò che si vuole, senza pensieri</div></div>
+    <div class="mini-card"><div class="mini-card-label">Il nostro consiglio</div><div class="mini-card-val">Budget ideale: €1.800–2.000 · ottima copertura</div></div>
+  </div>
+  <div class="alert alert-success">💆 Massaggi Thai inclusi (2 x 60 min) + Spa -20% al Le Méridien: valore stimato €80–100 → già nel pacchetto, non conteggiati sopra.</div>
+</div>
+
+<!-- ===================== TAB 9: INSIDER ===================== -->
+<div id="tab-insider" class="section">
+  <div class="section-title">Consigli da insider</div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:700;color:var(--jungle);margin-bottom:1rem;">💎 10 gemme nascoste</div>
+    <div class="tip-grid">
+      <div class="tip-card good"><div class="tip-title">Laem Hin Seafood</div><div class="tip-body">Al molo prima del longtail per Coconut Island. Zero turisti. Gamberi croccanti a €3.</div></div>
+      <div class="tip-card good"><div class="tip-title">Hat Kamala all'alba</div><div class="tip-body">Alle 6:30 è deserta. Pescatori che tirano le reti. Il miglior scatto prima della colazione.</div></div>
+      <div class="tip-card good"><div class="tip-title">Lard Yai giovedì sera</div><div class="tip-body">Il mercato del giovedì di Phuket Town. Meno noto del weekend market, più autentico al 100%.</div></div>
+      <div class="tip-card good"><div class="tip-title">Villaggio nord Koh Maphrao</div><div class="tip-body">La parte dell'isola dove vivono i pescatori. Zero turisti. Incluso nel Burasari.</div></div>
+      <div class="tip-card good"><div class="tip-title">Richelieu Rock (Surin)</div><div class="tip-body">La roccia più famosa per le mante giganti. Khao Lak è il punto di partenza ideale.</div></div>
+      <div class="tip-card good"><div class="tip-title">Bang Niang Market</div><div class="tip-body">Martedì e venerdì sera. Mercato notturno locale di Khao Lak. Cocktail di frutta a €1.</div></div>
+      <div class="tip-card good"><div class="tip-title">Cheow Lan Lake mattino</div><div class="tip-body">La nebbia sul lago di Khao Sok alle 7:00 è magica. Foto da National Geographic garantita.</div></div>
+      <div class="tip-card good"><div class="tip-title">Thai Lert Ros (Phuket Town)</div><div class="tip-body">Insegna solo in Thai. Solo locali. Curry con riso a €2.50. Autenticità al 100%.</div></div>
+      <div class="tip-card good"><div class="tip-title">Sunset da Big Buddha</div><div class="tip-body">Meno ovvio di Kata Noi. Vista 360° su tutta Phuket. Gratuito. Arrivare 30 min prima.</div></div>
+      <div class="tip-card good"><div class="tip-title">Longtail privato Laem Hin</div><div class="tip-body">Noleggio privato ~€25/ora. Per giro cale segrete e snorkeling spontaneo con bambini.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:700;color:var(--sunset);margin-bottom:1rem;">⚠️ 10 errori da evitare</div>
+    <div class="tip-grid">
+      <div class="tip-card warn"><div class="tip-title">Cambiare in aeroporto</div><div class="tip-body">Tasso peggiore del 10–15%. Prelevare agli ATM in hotel o centro città.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Escursioni barca il pomeriggio</div><div class="tip-body">Agosto: mare formato dal pomeriggio. Tour spesso annullati. Sempre la mattina.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Non prenotare il massaggio subito</div><div class="tip-body">Al Le Méridien: prenotare il massaggio incluso appena si arriva. Esaurisce in fretta.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Fidarsi dei tuk-tuk "guide"</div><div class="tip-body">"Il tempio è chiuso oggi" → classica truffa per portarti al negozio di gemme. Solo Grab.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Dimenticare il TDAC</div><div class="tip-body">Obbligatorio dal 2025 per tutti i passeggeri. Farlo entro 72h dall'arrivo per tutti e 4.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Jet ski in spiaggia</div><div class="tip-body">Truffa diffusissima: "danni pre-esistenti" → ti fanno pagare €200+. Evitare completamente.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Sole 11–15h senza protezione</div><div class="tip-body">Bambini a rischio scottature gravi. SPF 50+ obbligatorio. Piscina coperta nelle ore calde.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Templi senza coprirsi</div><div class="tip-body">Spalle e ginocchia coperte nei wat. Portare pashmina leggera per tutta la famiglia.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Bandiere rosse in spiaggia</div><div class="tip-body">Bandiera rossa = divieto bagno assoluto. Agosto: frequenti. Rispettarle sempre.</div></div>
+      <div class="tip-card warn"><div class="tip-title">Ultimo longtail da Phuket</div><div class="tip-body">L'ultimo longtail per Coconut Island parte verso le 21:00. Pianificare le serate esterne.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:700;color:var(--ocean);margin-bottom:1rem;">⭐ 10 esperienze che valgono davvero</div>
+    <div class="tip-grid">
+      <div class="tip-card"><div class="tip-title">Similan Islands snorkeling</div><div class="tip-body">Il parco marino più bello del Golfo. Tartarughe reali. I bambini non dimenticheranno. €65/adulto.</div></div>
+      <div class="tip-card"><div class="tip-title">Phang Nga Bay kayak</div><div class="tip-body">Paesaggio lunare tra karst. Non sostituibile con nessuna foto. €60/adulto.</div></div>
+      <div class="tip-card"><div class="tip-title">Elephant Sanctuary etico</div><div class="tip-body">Un'ora con un elefante cambia la prospettiva dei bambini sugli animali. €45/persona.</div></div>
+      <div class="tip-card"><div class="tip-title">Cooking class Thai</div><div class="tip-body">I bambini che cucinano il Pad Thai tornano con una storia da raccontare. €25.</div></div>
+      <div class="tip-card"><div class="tip-title">Massaggio Thai incluso</div><div class="tip-body">60 min al Le Méridien incluso. Non rimandare. Valore reale €40/persona.</div></div>
+      <div class="tip-card"><div class="tip-title">Kayak a Coconut Island</div><div class="tip-body">Incluso e sottovalutato. All'alba nell'isola privata è un'esperienza da sogno. €0.</div></div>
+      <div class="tip-card"><div class="tip-title">Surin Islands + Richelieu Rock</div><div class="tip-body">Se si fa un solo snorkeling a Khao Lak, questo è il migliore. Mante reali. €65/adulto.</div></div>
+      <div class="tip-card"><div class="tip-title">Cheow Lan Lake mattino</div><div class="tip-body">Il lago di Khao Sok con la nebbia vale il viaggio da solo. €55/adulto.</div></div>
+      <div class="tip-card"><div class="tip-title">Cena pesce sulla spiaggia</div><div class="tip-body">A Khao Lak Seafood, aragosta fresca a prezzi di mercato con i piedi nella sabbia.</div></div>
+      <div class="tip-card"><div class="tip-title">Lard Yai giovedì sera</div><div class="tip-body">Il mercato autentico di Phuket Town. Street food, artigiani, bambini felici. €10 totali.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:15px;font-weight:700;margin-bottom:1rem;">📸 Spot fotografici per hotel</div>
+    <div class="spot-card"><div class="spot-title">📍 Namaka Resort Kamala</div><div class="spot-desc">• Kamala Beach all'alba (6:30) · pescatori · luce dorata · 2 min a piedi<br>• Big Buddha al tramonto · 30 min in Grab · vista 360° su Phuket<br>• Phuket Old Town · street art Sino-portoghese · vicoli colorati</div></div>
+    <div class="spot-card"><div class="spot-title">📍 Island Escape Burasari (Coconut Island)</div><div class="spot-desc">• Spiaggia privata all'alba · nessuno · riflessioni nell'acqua · magica<br>• Kayak tra le mangrovie · luce del mattino filtra tra gli alberi<br>• Vista panoramica dall'alto dell'isola (30 min trekking facile)</div></div>
+    <div class="spot-card"><div class="spot-title">📍 Le Méridien Khao Lak</div><div class="spot-desc">• Bang Niang Beach al tramonto · cielo rosso senza edifici · sabbia deserta<br>• Cheow Lan Lake nebbia mattino · lago smeraldo con foresta verticale<br>• Richelieu Rock underwater · con GoPro le foto sono da National Geographic</div></div>
+  </div>
+</div>
+
+</div><!-- fine container -->
+
+<script>
+function showTab(name, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function showPlan(name, el) {
+  document.querySelectorAll('.plan-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.plan-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('plan-' + name).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
